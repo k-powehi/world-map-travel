@@ -10,7 +10,7 @@ window.LOCATIONS = [
       "香港是位於南海沿岸的國際金融與航運中心，以璀璨的維多利亞港夜景、獨特的中西合璧文化與高聳密集的天際線聞名於世。",
     photo: "images/hong-kong.jpg",
     photoCaption: "維多利亞港黃昏天際線",
-    googlePhotosUrl: "", // 暫留空，日後填入真實 Google Photos 連結（例如 https://photos.app.goo.gl/...）
+    googlePhotosUrl: "https://photos.app.goo.gl/WT6NgpAU2Lz624q99", // 暫留空，日後填入真實 Google Photos 連結（例如 https://photos.app.goo.gl/...）
   },
   {
     id: "taipei",
@@ -75,7 +75,7 @@ window.LOCATIONS = [
       "雷克雅維克是冰島的首都，也是全球最北的首都，以彩色屋頂街景、哈爾格林姆教堂與極光奇景聞名。",
     photo: "images/reykjavik.jpg",
     photoCaption: "雷克雅維克哈爾格林姆教堂暮色",
-    googlePhotosUrl: "", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosUrl: "https://photos.app.goo.gl/A8ppK5Nyos6WAzqo9", // 暫留空，日後填入真實 Google Photos 連結
   },
   {
     id: "san-francisco",
@@ -114,6 +114,6 @@ window.LOCATIONS = [
       "關島是位於西太平洋的熱帶海島，以杜夢灣的湛藍海水、細白沙灘、情人崖與悠閒的度假氛圍著稱。",
     photo: "images/guam.jpg",
     photoCaption: "杜夢灣的熱帶海岸與白沙灘",
-    googlePhotosUrl: "", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosUrl: "https://photos.app.goo.gl/bfKGDGMa6kuiqFaF9", // 暫留空，日後填入真實 Google Photos 連結
   },
 ];
