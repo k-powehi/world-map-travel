@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地標照片</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="detail-page">
+  <main class="detail-container">
+    <nav class="detail-nav">
+      <a href="index.html" class="back-btn" id="back-to-map">
+        ← 返回世界地圖
+      </a>
+    </nav>
+
+    <article id="location-card" class="location-card hidden">
+      <figure class="photo-wrapper">
+        <img id="location-photo" src="" alt="" />
+        <div id="photo-placeholder" class="photo-placeholder hidden">照片尚未上傳</div>
+        <figcaption id="photo-caption" class="photo-caption"></figcaption>
+      </figure>
+
+      <div class="location-info">
+        <div class="location-heading">
+          <h1 id="location-name"></h1>
+          <span id="location-en-name" class="en-name"></span>
+        </div>
+        <div class="location-meta">
+          <span id="location-country" class="meta-badge"></span>
+          <span id="location-coords" class="meta-badge coords-badge"></span>
+        </div>
+        <p id="location-description" class="location-description"></p>
+
+        <div class="google-photos-section">
+          <a id="google-photos-link" href="#" class="google-photos-link">
+            前往 Google Photos 查看相簿
+          </a>
+          <span id="google-photos-hint" class="google-photos-hint hidden">
+            （臨時連結，日後替換為真實 Google Photos URL）
+          </span>
+        </div>
+
+        <div class="related-section">
+          <h2>瀏覽其他地標</h2>
+          <div id="other-locations" class="other-locations"></div>
+        </div>
+      </div>
+    </article>
+
+    <section id="not-found" class="not-found hidden">
+      <h1>找不到此地標</h1>
+      <p>請返回世界地圖重新選擇一個標記。</p>
+      <a href="index.html" class="back-btn">回到世界地圖</a>
+    </section>
+  </main>
+
+  <script src="locations.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      const location = window.LOCATIONS.find((item) => item.id === id);
+
+      const card = document.getElementById("location-card");
+      const notFound = document.getElementById("not-found");
+
+      if (!location) {
+        notFound.classList.remove("hidden");
+        return;
+      }
+
+      document.title = `${location.name} (${location.englishName}) — 世界地圖地標照片`;
+
+      const photo = document.getElementById("location-photo");
+      const photoPlaceholder = document.getElementById("photo-placeholder");
+      photo.addEventListener("error", function () {
+        photo.classList.add("hidden");
+        photoPlaceholder.classList.remove("hidden");
+      });
+      photo.src = location.photo;
+      photo.alt = `${location.name} — ${location.photoCaption}`;
+
+      document.getElementById("photo-caption").textContent = location.photoCaption;
+      document.getElementById("location-name").textContent = location.name;
+      document.getElementById("location-en-name").textContent = location.englishName;
+      document.getElementById("location-country").textContent = location.country;
+
+      const latStr = `${Math.abs(location.coords[0]).toFixed(4)}° ${location.coords[0] >= 0 ? "N" : "S"}`;
+      const lngStr = `${Math.abs(location.coords[1]).toFixed(4)}° ${location.coords[1] >= 0 ? "E" : "W"}`;
+      document.getElementById("location-coords").textContent = `${latStr}, ${lngStr}`;
+
+      document.getElementById("location-description").textContent = location.description;
+
+      const googlePhotosLink = document.getElementById("google-photos-link");
+      const googlePhotosHint = document.getElementById("google-photos-hint");
+      const rawPhotosUrl = (location.googlePhotosUrl || "").trim();
+      if (rawPhotosUrl && rawPhotosUrl !== "#") {
+        googlePhotosLink.href = rawPhotosUrl;
+        googlePhotosLink.target = "_blank";
+        googlePhotosLink.rel = "noopener noreferrer";
+      } else {
+        googlePhotosLink.href = "#";
+        googlePhotosLink.classList.add("is-placeholder");
+        googlePhotosLink.setAttribute("aria-disabled", "true");
+        googlePhotosLink.addEventListener("click", function (event) {
+          event.preventDefault();
+        });
+        googlePhotosHint.classList.remove("hidden");
+      }
+
+      const backLink = document.getElementById("back-to-map");
+      backLink.href = `index.html?focus=${encodeURIComponent(location.id)}`;
+
+      const othersContainer = document.getElementById("other-locations");
+      window.LOCATIONS.filter((item) => item.id !== location.id).forEach((item) => {
+        const link = document.createElement("a");
+        link.href = `location.html?id=${encodeURIComponent(item.id)}`;
+        link.className = "other-link";
+        link.textContent = item.name;
+        othersContainer.appendChild(link);
+      });
+
+      card.classList.remove("hidden");
+    })();
+  </script>
+</body>
+</html>
