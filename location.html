@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>地標照片</title>
+  <script>
+    if (sessionStorage.getItem("wmt_authenticated") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="detail-page">
   <main class="detail-container">
     <nav class="detail-nav">
-      <a href="index.html" class="back-btn" id="back-to-map">
+      <a href="map.html" class="back-btn" id="back-to-map">
         ← 返回世界地圖
       </a>
     </nav>
@@ -33,12 +39,16 @@
         <p id="location-description" class="location-description"></p>
 
         <div class="google-photos-section">
-          <a id="google-photos-link" href="#" class="google-photos-link">
-            前往 Google Photos 查看相簿
-          </a>
-          <span id="google-photos-hint" class="google-photos-hint hidden">
-            （臨時連結，日後替換為真實 Google Photos URL）
-          </span>
+          <div class="google-photos-header">
+            <h2 id="google-photos-heading" class="google-photos-heading">Google Photos 相簿</h2>
+          </div>
+          <div id="google-photos-list" class="google-photos-grid"></div>
+          <button
+            id="google-photos-toggle"
+            type="button"
+            class="google-photos-toggle hidden"
+            aria-expanded="false"
+          ></button>
         </div>
 
         <div class="related-section">
@@ -51,7 +61,7 @@
     <section id="not-found" class="not-found hidden">
       <h1>找不到此地標</h1>
       <p>請返回世界地圖重新選擇一個標記。</p>
-      <a href="index.html" class="back-btn">回到世界地圖</a>
+      <a href="map.html" class="back-btn">回到世界地圖</a>
     </section>
   </main>
 
@@ -92,25 +102,99 @@
 
       document.getElementById("location-description").textContent = location.description;
 
-      const googlePhotosLink = document.getElementById("google-photos-link");
-      const googlePhotosHint = document.getElementById("google-photos-hint");
-      const rawPhotosUrl = (location.googlePhotosUrl || "").trim();
-      if (rawPhotosUrl && rawPhotosUrl !== "#") {
-        googlePhotosLink.href = rawPhotosUrl;
-        googlePhotosLink.target = "_blank";
-        googlePhotosLink.rel = "noopener noreferrer";
-      } else {
-        googlePhotosLink.href = "#";
-        googlePhotosLink.classList.add("is-placeholder");
-        googlePhotosLink.setAttribute("aria-disabled", "true");
-        googlePhotosLink.addEventListener("click", function (event) {
+      const googlePhotosHeading = document.getElementById("google-photos-heading");
+      const googlePhotosList = document.getElementById("google-photos-list");
+      const googlePhotosToggle = document.getElementById("google-photos-toggle");
+      const INITIAL_VISIBLE_ALBUMS = 6;
+
+      // 優先讀取多相簿陣列 googlePhotosAlbums，並向下相容舊欄位 googlePhotosUrl
+      let albums = [];
+      if (Array.isArray(location.googlePhotosAlbums) && location.googlePhotosAlbums.length > 0) {
+        albums = location.googlePhotosAlbums;
+      } else if (typeof location.googlePhotosUrl === "string" && location.googlePhotosUrl.trim()) {
+        albums = [
+          { title: `${location.name}相簿`, url: location.googlePhotosUrl.trim() },
+        ];
+      }
+
+      if (albums.length === 0) {
+        const emptyCard = document.createElement("a");
+        emptyCard.href = "#";
+        emptyCard.className = "album-card is-placeholder";
+        emptyCard.setAttribute("aria-disabled", "true");
+        emptyCard.innerHTML =
+          '<span class="album-title">前往 Google Photos 查看相簿</span>' +
+          '<span class="album-status">待設定</span>';
+        emptyCard.addEventListener("click", function (event) {
           event.preventDefault();
         });
-        googlePhotosHint.classList.remove("hidden");
+        googlePhotosList.appendChild(emptyCard);
+      } else {
+        googlePhotosHeading.textContent = `Google Photos 相簿（${albums.length}）`;
+
+        const cardElements = albums.map((album, index) => {
+          const title = (album && typeof album.title === "string" && album.title.trim())
+            ? album.title.trim()
+            : `相簿 ${index + 1}`;
+          const rawUrl = (album && typeof album.url === "string") ? album.url.trim() : "";
+
+          const card = document.createElement("a");
+          card.className = "album-card";
+
+          const titleEl = document.createElement("span");
+          titleEl.className = "album-title";
+          titleEl.textContent = title;
+          card.appendChild(titleEl);
+
+          const statusEl = document.createElement("span");
+          statusEl.className = "album-status";
+
+          if (rawUrl && rawUrl !== "#") {
+            card.href = rawUrl;
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+            statusEl.textContent = "↗";
+            statusEl.setAttribute("aria-hidden", "true");
+          } else {
+            card.href = "#";
+            card.classList.add("is-placeholder");
+            card.setAttribute("aria-disabled", "true");
+            statusEl.textContent = "待設定";
+            card.addEventListener("click", function (event) {
+              event.preventDefault();
+            });
+          }
+
+          card.appendChild(statusEl);
+          googlePhotosList.appendChild(card);
+          return card;
+        });
+
+        if (cardElements.length > INITIAL_VISIBLE_ALBUMS) {
+          let expanded = false;
+          const hiddenCount = cardElements.length - INITIAL_VISIBLE_ALBUMS;
+
+          function updateVisibility() {
+            cardElements.forEach((card, index) => {
+              card.classList.toggle("hidden", !expanded && index >= INITIAL_VISIBLE_ALBUMS);
+            });
+            googlePhotosToggle.setAttribute("aria-expanded", String(expanded));
+            googlePhotosToggle.textContent = expanded
+              ? "收合部分相簿 ▴"
+              : `顯示全部相簿（還有 ${hiddenCount} 本） ▾`;
+          }
+
+          updateVisibility();
+          googlePhotosToggle.classList.remove("hidden");
+          googlePhotosToggle.addEventListener("click", function () {
+            expanded = !expanded;
+            updateVisibility();
+          });
+        }
       }
 
       const backLink = document.getElementById("back-to-map");
-      backLink.href = `index.html?focus=${encodeURIComponent(location.id)}`;
+      backLink.href = `map.html?focus=${encodeURIComponent(location.id)}`;
 
       const othersContainer = document.getElementById("other-locations");
       window.LOCATIONS.filter((item) => item.id !== location.id).forEach((item) => {

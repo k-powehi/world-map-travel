@@ -10,7 +10,9 @@ window.LOCATIONS = [
       "香港是位於南海沿岸的國際金融與航運中心，以璀璨的維多利亞港夜景、獨特的中西合璧文化與高聳密集的天際線聞名於世。",
     photo: "images/hong-kong.jpg",
     photoCaption: "維多利亞港黃昏天際線",
-    googlePhotosUrl: "https://photos.app.goo.gl/WT6NgpAU2Lz624q99", // 暫留空，日後填入真實 Google Photos 連結（例如 https://photos.app.goo.gl/...）
+    googlePhotosAlbums: [
+      { title: "香港相簿", url: "https://photos.app.goo.gl/WT6NgpAU2Lz624q99" },
+    ],
   },
   {
     id: "taipei",
@@ -23,7 +25,7 @@ window.LOCATIONS = [
       "台北是台灣的首都，結合了現代化摩天大樓台北101與豐富的夜市美食、歷史寺廟與近郊山林步道。",
     photo: "images/taipei.jpg",
     photoCaption: "台北101與城市暮色",
-    googlePhotosUrl: "", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosAlbums: [],
   },
   {
     id: "tokyo",
@@ -36,7 +38,7 @@ window.LOCATIONS = [
       "東京是日本充滿活力的首都，完美融合前衛科技、繁忙都市景觀與傳統神社庭園文化。",
     photo: "images/tokyo.jpg",
     photoCaption: "東京鐵塔與黃昏街景",
-    googlePhotosUrl: "", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosAlbums: [],
   },
   {
     id: "harbin",
@@ -49,7 +51,7 @@ window.LOCATIONS = [
       "哈爾濱是中國黑龍江省省會，素有「冰城」美譽，以冬季冰雪大世界、聖索菲亞大教堂與濃厚的歐陸建築風情聞名。",
     photo: "images/harbin.jpg",
     photoCaption: "冬季暮色下的聖索菲亞大教堂",
-    googlePhotosUrl: "", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosAlbums: [],
   },
   {
     id: "london",
@@ -62,7 +64,7 @@ window.LOCATIONS = [
       "倫敦坐落於泰晤士河畔，擁有大笨鐘、倫敦塔橋等眾多經典地標，以及世界級博物館與劇院。",
     photo: "images/london.jpg",
     photoCaption: "泰晤士河畔的倫敦塔橋",
-    googlePhotosUrl: "", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosAlbums: [],
   },
   {
     id: "reykjavik",
@@ -75,7 +77,10 @@ window.LOCATIONS = [
       "雷克雅維克是冰島的首都，也是全球最北的首都，以彩色屋頂街景、哈爾格林姆教堂與極光奇景聞名。",
     photo: "images/reykjavik.jpg",
     photoCaption: "雷克雅維克哈爾格林姆教堂暮色",
-    googlePhotosUrl: "https://photos.app.goo.gl/A8ppK5Nyos6WAzqo9", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosAlbums: [
+      { title: "202509 Round the Iceland", url: "https://photos.app.goo.gl/A8ppK5Nyos6WAzqo9" },
+      { title: "202509 Iceland Hotels", url: "https://photos.app.goo.gl/N92261KFHMiMMVhLA" },
+    ],
   },
   {
     id: "san-francisco",
@@ -88,7 +93,7 @@ window.LOCATIONS = [
       "三藩市位於美國加州西岸，以金門大橋、起伏的山丘電車、霧氣繚繞的海灣景致與多元文化聞名。",
     photo: "images/san-francisco.jpg",
     photoCaption: "日落時分的金門大橋與海灣",
-    googlePhotosUrl: "", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosAlbums: [],
   },
   {
     id: "sydney",
@@ -101,7 +106,7 @@ window.LOCATIONS = [
       "雪梨擁有壯麗的天然港灣，以標誌性的雪梨歌劇院、港灣大橋與陽光海灘聞名。",
     photo: "images/sydney.jpg",
     photoCaption: "雪梨歌劇院與港灣風光",
-    googlePhotosUrl: "", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosAlbums: [],
   },
   {
     id: "guam",
@@ -114,6 +119,8 @@ window.LOCATIONS = [
       "關島是位於西太平洋的熱帶海島，以杜夢灣的湛藍海水、細白沙灘、情人崖與悠閒的度假氛圍著稱。",
     photo: "images/guam.jpg",
     photoCaption: "杜夢灣的熱帶海岸與白沙灘",
-    googlePhotosUrl: "https://photos.app.goo.gl/bfKGDGMa6kuiqFaF9", // 暫留空，日後填入真實 Google Photos 連結
+    googlePhotosAlbums: [
+      { title: "關島相簿", url: "https://photos.app.goo.gl/bfKGDGMa6kuiqFaF9" },
+    ],
   },
 ];

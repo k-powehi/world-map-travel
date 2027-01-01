@@ -28,6 +28,99 @@ body {
   display: none !important;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ========== 密碼入口頁 ========== */
+.gate-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 20% 20%, #dbeafe 0%, #f1f5f9 52%, #e2e8f0 100%);
+}
+
+.gate-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px 34px;
+  text-align: center;
+}
+
+.gate-title {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.gate-subtitle {
+  margin-top: 8px;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.gate-form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gate-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  background: #ffffff;
+  color: var(--text-primary);
+  text-align: center;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.gate-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+.gate-btn {
+  appearance: none;
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.gate-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.gate-error {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #dc2626;
+}
+
 /* ========== 地圖頁面 ========== */
 .map-page {
   overflow: hidden;
@@ -90,6 +183,17 @@ body {
   background: var(--accent);
   color: #ffffff;
   border-color: var(--accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-btn.logout-btn:hover {
+  background: #dc2626;
+  border-color: #dc2626;
 }
 
 .control-btn.small {
@@ -431,51 +535,109 @@ body {
 }
 
 .google-photos-section {
+  margin-top: 24px;
+}
+
+.google-photos-header {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 22px;
+  justify-content: space-between;
+  margin-bottom: 12px;
 }
 
-.google-photos-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #ffffff;
+.google-photos-heading {
   font-size: 0.92rem;
-  font-weight: 600;
-  border: 1px solid var(--accent);
-  transition: all 0.18s ease;
-}
-
-.google-photos-link:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  transform: translateY(-1px);
-}
-
-.google-photos-link.is-placeholder {
-  background: #f1f5f9;
+  font-weight: 700;
   color: var(--text-secondary);
-  border-color: rgba(15, 23, 42, 0.14);
+}
+
+.google-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.album-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  background: #eff6ff;
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  color: #1e40af;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+  min-width: 0;
+}
+
+.album-card:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+}
+
+.album-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.album-status {
+  flex-shrink: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.album-card.is-placeholder {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
+  color: var(--text-secondary);
   cursor: default;
 }
 
-.google-photos-link.is-placeholder:hover {
-  background: #f1f5f9;
+.album-card.is-placeholder:hover {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.12);
   color: var(--text-secondary);
-  border-color: rgba(15, 23, 42, 0.14);
   transform: none;
+  box-shadow: none;
 }
 
-.google-photos-hint {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
+.album-card.is-placeholder .album-status {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.06);
+  opacity: 1;
+}
+
+.google-photos-toggle {
+  appearance: none;
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.google-photos-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #eff6ff;
 }
 
 .related-section {
@@ -570,5 +732,9 @@ body {
 
   .location-heading h1 {
     font-size: 1.6rem;
+  }
+
+  .google-photos-grid {
+    grid-template-columns: 1fr;
   }
 }

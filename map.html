@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>互動式世界地圖</title>
+  <script>
+    if (sessionStorage.getItem("wmt_authenticated") !== "true") {
+      const qs = window.location.search || "";
+      window.location.replace("index.html" + qs);
+    }
+  </script>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="map-page">
+  <div id="map" role="application" aria-label="互動式世界地圖"></div>
+
+  <!-- 頂部浮動標題與控制列 -->
+  <header class="map-header glass-panel">
+    <div class="header-title">
+      <h1>世界地圖</h1>
+      <p>點擊地標標記前往查看當地照片</p>
+    </div>
+    <div class="header-actions">
+      <button id="reset-view-btn" type="button" class="control-btn" title="回到世界全覽">
+        世界全覽
+      </button>
+      <button id="logout-btn" type="button" class="control-btn logout-btn" title="登出並鎖定地圖">
+        登出
+      </button>
+    </div>
+  </header>
+
+  <!-- 分類地標快捷導覽列 -->
+  <nav class="quick-nav glass-panel" aria-label="地標區域分類導覽">
+    <div class="region-bar">
+      <span class="nav-label">地標：</span>
+      <div id="region-tabs" class="region-tabs" role="tablist"></div>
+    </div>
+    <div id="city-drawer" class="city-drawer hidden" role="tabpanel">
+      <div class="city-drawer-header">
+        <span id="city-drawer-title" class="city-drawer-title"></span>
+        <button id="close-drawer-btn" type="button" class="drawer-close-btn" aria-label="收合地標選單">
+          ✕
+        </button>
+      </div>
+      <div id="city-buttons" class="city-buttons"></div>
+    </div>
+  </nav>
+
+  <!-- 左下角即時座標顯示 -->
+  <div id="coords-panel" class="coords-panel glass-panel" aria-live="polite">
+    經緯度：將滑鼠移至地圖上檢視
+  </div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="locations.js"></script>
+  <script src="app.js"></script>
+  <script>
+    document.getElementById("logout-btn").addEventListener("click", function () {
+      sessionStorage.removeItem("wmt_authenticated");
+      window.location.replace("index.html");
+    });
+  </script>
+</body>
+</html>

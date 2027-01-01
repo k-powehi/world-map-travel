@@ -3,59 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>互動式世界地圖</title>
-  <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-    crossorigin=""
-  />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>World Map Traveller</title>
+  <script>
+    // 若此分頁已驗證過，直接跳轉至世界地圖頁
+    if (sessionStorage.getItem("wmt_authenticated") === "true") {
+      const qs = window.location.search || "";
+      window.location.replace("map.html" + qs);
+    }
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="map-page">
-  <div id="map" role="application" aria-label="互動式世界地圖"></div>
+<body class="gate-page">
+  <main class="gate-card glass-panel" role="main">
+    <h1 class="gate-title">World Map Traveller</h1>
+    <p class="gate-subtitle">請輸入通行密碼以瀏覽世界地圖</p>
 
-  <!-- 頂部浮動標題與控制列 -->
-  <header class="map-header glass-panel">
-    <div class="header-title">
-      <h1>世界地圖</h1>
-      <p>點擊地標標記前往查看當地照片</p>
-    </div>
-    <div class="header-actions">
-      <button id="reset-view-btn" type="button" class="control-btn" title="回到世界全覽">
-        世界全覽
-      </button>
-    </div>
-  </header>
+    <form id="gate-form" class="gate-form" novalidate>
+      <label for="gate-password" class="sr-only">密碼</label>
+      <input
+        id="gate-password"
+        type="password"
+        class="gate-input"
+        placeholder="請輸入密碼"
+        autocomplete="current-password"
+        required
+        autofocus
+      />
+      <button type="submit" class="gate-btn">進入地圖</button>
+    </form>
 
-  <!-- 分類地標快捷導覽列 -->
-  <nav class="quick-nav glass-panel" aria-label="地標區域分類導覽">
-    <div class="region-bar">
-      <span class="nav-label">地標：</span>
-      <div id="region-tabs" class="region-tabs" role="tablist"></div>
-    </div>
-    <div id="city-drawer" class="city-drawer hidden" role="tabpanel">
-      <div class="city-drawer-header">
-        <span id="city-drawer-title" class="city-drawer-title"></span>
-        <button id="close-drawer-btn" type="button" class="drawer-close-btn" aria-label="收合地標選單">
-          ✕
-        </button>
-      </div>
-      <div id="city-buttons" class="city-buttons"></div>
-    </div>
-  </nav>
+    <p id="gate-error" class="gate-error hidden" role="alert">
+      密碼不正確，請再試一次。
+    </p>
+  </main>
 
-  <!-- 左下角即時座標顯示 -->
-  <div id="coords-panel" class="coords-panel glass-panel" aria-live="polite">
-    經緯度：將滑鼠移至地圖上檢視
-  </div>
+  <script>
+    (function () {
+      // 日後如需更改密碼，直接修改下方引號內的文字即可
+      const ACCESS_PASSWORD = "0921";
 
-  <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin=""
-  ></script>
-  <script src="locations.js"></script>
-  <script src="app.js"></script>
+      const form = document.getElementById("gate-form");
+      const input = document.getElementById("gate-password");
+      const errorMsg = document.getElementById("gate-error");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const entered = input.value.trim();
+
+        if (entered === ACCESS_PASSWORD) {
+          sessionStorage.setItem("wmt_authenticated", "true");
+          const qs = window.location.search || "";
+          window.location.replace("map.html" + qs);
+        } else {
+          errorMsg.classList.remove("hidden");
+          input.value = "";
+          input.focus();
+        }
+      });
+
+      input.addEventListener("input", function () {
+        if (!errorMsg.classList.contains("hidden")) {
+          errorMsg.classList.add("hidden");
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
